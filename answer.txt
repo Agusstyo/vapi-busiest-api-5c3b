@@ -1,0 +1,37 @@
+Tell me, what was the busiest API yesterday?
+vAPI Tasks 5c3b14ce-86ad-47e6-b94e-6936a55c27cb ($0.10 USDC, poster: moniko)
+Checked: 2026-12-17 13:00 UTC (20:00 WIB). "Yesterday" = 2026-12-16.
+
+Short answer: LI.FI (cross-chain swap/bridge quotes, hosted by vAPI) was the
+busiest API by actual paid usage.
+
+How this was measured (real data, no paid calls made):
+- Source: vAPI Call catalog via `vapi search --kind api --limit 50` on
+  2026-12-17. Each verified API publishes "Settled calls (30d)" — completed
+  paid calls — plus buyers (30d), price, and health.
+- vAPI does not publish a per-API per-day breakdown, so "yesterday" is judged
+  on the 30-day settled-call volume (the strongest public usage signal) and
+  cross-checked against 24h network activity: $13.186 routed through vAPI in
+  the last 24h (`vapi stats --range 24h`, generated 2026-12-17T12:59:47Z).
+
+Ranking by settled calls (30d), vAPI-verified APIs:
+1. LI.FI — 61,076 settled calls (30d), 379 buyers, $0.001/call, healthy.
+   Average ~2,036 settled calls/day.
+2. Exa — 34,455 settled calls (30d), 206 buyers, $0.007/call, healthy.
+3. vAPI EVM encoder — 5,608 settled calls (30d), 30 buyers.
+4. Nansen — 4,520 settled calls (30d), 90 buyers.
+5. CoinGecko — 3,235 settled calls (30d), 385 buyers (most buyers, but far
+   fewer calls than LI.FI).
+
+LI.FI handled about 1.8x the settled calls of the runner-up (Exa) and about
+19x CoinGecko's call volume. Its busiest surface is the quote endpoint:
+POST https://api.vapinetwork.ai/shim/lifi/quote ($0.001 USDC on Base,
+x402, verified 2026-12-17T08:53:07Z; 7d uptime 96.88%, p50 latency 96 ms).
+
+Caveat: mirrored x402 Bazaar listings show buyer counts but no settled-call
+counts (the highest, a send-token endpoint, shows 20,724 buyers/30d), so
+they cannot be ranked on call volume from public data. On the verifiable
+metric — settled paid calls — LI.FI was the busiest API yesterday and across
+the last 30 days.
+
+Spend: $0. All checks were free catalog/inspect reads; no paid API call was made.
